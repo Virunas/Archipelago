@@ -35,49 +35,55 @@ class HardMode(Toggle):
     """
     Makes the game harder by killing you on immediate contact with an enemy, instead of draining health over time.
     """
-
-#     # The docstring of an option is used as the description on the website and in the template yaml.
-
-#     # You'll also want to set a display name, which will determine what the option is called on the website.
     display_name = "Hard Mode"
 
 
-# class Hammer(Toggle):
-#     """
-#     Adds another item to the itempool: The Hammer.
-#     The top middle chest will now be locked behind a breakable wall, requiring the Hammer.
-#     """
+class ShuffleMovement(Toggle):
+    """
+    Shuffles the ability to peer through doors and hide in closets.
+    """
 
-#     display_name = "Hammer"
-
-
-# class ExtraStartingChest(Toggle):
-#     """
-#     Adds an extra chest in the bottom left, making room for an extra Confetti Cannon.
-#     """
-
-#     display_name = "Extra Starting Chest"
+    display_name = "Shuffle Movement"
 
 
-# class TrapChance(Range):
-#     """
-#     Percentage chance that any given Confetti Cannon will be replaced by a Math Trap.
-#     """
+class ShuffleKnowledge(Toggle):
+    """
+    Shuffles the things you permanently learn like secret passages and codes.
+    """
 
-#     display_name = "Trap Chance"
-
-#     range_start = 0
-#     range_end = 100
-#     default = 0
+    display_name = "Shuffle Knowledge"
 
 
-# class StartWithOneConfettiCannon(Toggle):
-#     """
-#     Start with a confetti cannon already in your inventory.
-#     Why? Because you deserve it. You get to celebrate yourself without doing any work first.
-#     """
+class ShuffleMirrors(Toggle):
+    """
+    Randomize which mirrors are connected to each other.
+    Warp connections are still 'coupled', i.e. if mirror A warps to mirror B, then B will take you back to A.
+    """
+    display_name = "Shuffle Mirrors"
 
-#     display_name = "Start With One Confetti Cannon"
+
+class CardsRequired(Range):
+    """
+    The number of cards required to complete the bonus ending.
+    """
+
+    display_name = "Cards Required"
+
+    range_start = 1
+    range_end = 52
+    default = 52
+
+
+class TrapChance(Range):
+    """
+    Percentage chance of a filler item being replaced by a trap.
+    """
+
+    display_name = "Trap Chance"
+
+    range_start = 0
+    range_end = 100
+    default = 0
 
 
 # # A Range is a numeric option with a min and max value. This will be represented by a slider on the website.
@@ -122,25 +128,20 @@ class HardMode(Toggle):
 class TSBOptions(PerGameCommonOptions):
     bonus_ending: BonusEnding
     hard_mode: HardMode
-    # hammer: Hammer
-    # extra_starting_chest: ExtraStartingChest
-    # start_with_one_confetti_cannon: StartWithOneConfettiCannon
-    # trap_chance: TrapChance
-    # confetti_explosiveness: ConfettiExplosiveness
-    # player_sprite: PlayerSprite
+    shuffle_movement: ShuffleMovement
+    shuffle_knowledge: ShuffleKnowledge
+    shuffle_mirrors: ShuffleMirrors
+    cards_required: CardsRequired
+    trap_chance: TrapChance
 
 
 # If we want to group our options by similar type, we can do so as well. This looks nice on the website.
 option_groups = [
     OptionGroup(
         "Gameplay Options",
-        [BonusEnding, HardMode],  # Hammer, ExtraStartingChest,
-        # StartWithOneConfettiCannon, TrapChance],
+        [BonusEnding, HardMode, CardsRequired,
+            ShuffleMovement, ShuffleKnowledge, ShuffleMirrors, TrapChance],
     ),
-    # OptionGroup(
-    #     "Aesthetic Options",
-    #     [ConfettiExplosiveness, PlayerSprite],
-    # ),
 ]
 
 # Finally, we can define some option presets if we want the player to be able to quickly choose a specific "mode".
@@ -148,20 +149,19 @@ option_presets = {
     "standard": {
         "hard_mode": False,
         "bonus_ending": False,
-        # "hammer": False,
-        # "extra_starting_chest": False,
-        # "start_with_one_confetti_cannon": False,
-        # "trap_chance": 0,
-        # "confetti_explosiveness": ConfettiExplosiveness.range_start,
-        # "player_sprite": PlayerSprite.option_human,
+        "cards_required": 52,
+        "shuffle_movement": False,
+        "shuffle_knowledge": False,
+        "shuffle_mirrors": False,
+        "trap_chance": 0,
     },
-    # "the true way to play": {
-    #     "hard_mode": True,
-    #     "hammer": True,
-    #     "extra_starting_chest": True,
-    #     "start_with_one_confetti_cannon": True,
-    #     "trap_chance": 50,
-    #     "confetti_explosiveness": ConfettiExplosiveness.range_end,
-    #     "player_sprite": PlayerSprite.option_duck,
-    # },
+    "advanced": {
+        "hard_mode": True,
+        "bonus_ending": True,
+        "cards_required": 52,
+        "shuffle_movement": True,
+        "shuffle_knowledge": True,
+        "shuffle_mirrors": True,
+        "trap_chance": 5,
+    },
 }

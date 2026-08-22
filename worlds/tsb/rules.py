@@ -6,10 +6,10 @@ from BaseClasses import CollectionState
 from worlds.generic.Rules import add_rule, set_rule
 
 if TYPE_CHECKING:
-    from .world import APQuestWorld
+    from .world import TSBWorld
 
 
-def set_all_rules(world: APQuestWorld) -> None:
+def set_all_rules(world: TSBWorld) -> None:
     # In order for AP to generate an item layout that is actually possible for the player to complete,
     # we need to define rules for our Entrances and Locations.
     # Note: Regions do not have rules, the Entrances connecting them do!
@@ -20,11 +20,14 @@ def set_all_rules(world: APQuestWorld) -> None:
     set_completion_condition(world)
 
 
-def set_all_entrance_rules(world: APQuestWorld) -> None:
+def set_all_entrance_rules(world: TSBWorld) -> None:
     # First, we need to actually grab our entrances. Luckily, there is a helper method for this.
-    overworld_to_bottom_right_room = world.get_entrance("Overworld to Bottom Right Room")
-    overworld_to_top_left_room = world.get_entrance("Overworld to Top Left Room")
-    right_room_to_final_boss_room = world.get_entrance("Right Room to Final Boss Room")
+    overworld_to_bottom_right_room = world.get_entrance(
+        "Overworld to Bottom Right Room")
+    overworld_to_top_left_room = world.get_entrance(
+        "Overworld to Top Left Room")
+    right_room_to_final_boss_room = world.get_entrance(
+        "Right Room to Final Boss Room")
 
     # An access rule is a function. We can define this function like any other function.
     # This function must accept exactly one parameter: A "CollectionState".
@@ -44,20 +47,22 @@ def set_all_entrance_rules(world: APQuestWorld) -> None:
     set_rule(overworld_to_bottom_right_room, can_destroy_bush)
 
     # Because the function has to be defined locally, most worlds prefer the lambda syntax.
-    set_rule(overworld_to_top_left_room, lambda state: state.has("Key", world.player))
+    set_rule(overworld_to_top_left_room,
+             lambda state: state.has("Key", world.player))
 
     # Conditions can depend on event items.
-    set_rule(right_room_to_final_boss_room, lambda state: state.has("Top Left Room Button Pressed", world.player))
+    set_rule(right_room_to_final_boss_room, lambda state: state.has(
+        "Top Left Room Button Pressed", world.player))
 
     # Some entrance rules may only apply if the player enabled certain options.
     # In our case, if the hammer option is enabled, we need to add the Hammer requirement to the Entrance from
     # Overworld to the Top Middle Room.
-    if world.options.hammer:
-        overworld_to_top_middle_room = world.get_entrance("Overworld to Top Middle Room")
-        set_rule(overworld_to_top_middle_room, lambda state: state.has("Hammer", world.player))
+    # if world.options.hammer:
+    #     overworld_to_top_middle_room = world.get_entrance("Overworld to Top Middle Room")
+    #     set_rule(overworld_to_top_middle_room, lambda state: state.has("Hammer", world.player))
 
 
-def set_all_location_rules(world: APQuestWorld) -> None:
+def set_all_location_rules(world: TSBWorld) -> None:
     # Location rules work no differently from Entrance rules.
     # Most of our locations are chests that can simply be opened by walking up to them.
     # Thus, their logical requirements are covered by the Entrance rules of the Entrances that were required to
@@ -102,11 +107,13 @@ def set_all_location_rules(world: APQuestWorld) -> None:
         set_rule(
             right_room_enemy,
             lambda state: (
-                state.has("Sword", world.player) and state.has_any(("Shield", "Health Upgrade"), world.player)
+                state.has("Sword", world.player) and state.has_any(
+                    ("Shield", "Health Upgrade"), world.player)
             ),
         )
     else:
-        set_rule(right_room_enemy, lambda state: state.has("Sword", world.player))
+        set_rule(right_room_enemy, lambda state: state.has(
+            "Sword", world.player))
 
     # Another way to chain multiple conditions is via the add_rule function.
     # This makes the access rules a bit slower though, so it should only be used if your structure justifies it.
@@ -114,18 +121,22 @@ def set_all_location_rules(world: APQuestWorld) -> None:
     final_boss = world.get_location("Final Boss Defeated")
 
     # For the "known" requirements, it's still better to chain them using a normal "and" condition.
-    add_rule(final_boss, lambda state: state.has_all(("Sword", "Shield"), world.player))
+    add_rule(final_boss, lambda state: state.has_all(
+        ("Sword", "Shield"), world.player))
 
     if world.options.hard_mode:
         # You can check for multiple copies of an item by using the optional count parameter of state.has().
-        add_rule(final_boss, lambda state: state.has("Health Upgrade", world.player, 2))
+        add_rule(final_boss, lambda state: state.has(
+            "Health Upgrade", world.player, 2))
 
 
-def set_completion_condition(world: APQuestWorld) -> None:
+def set_completion_condition(world: TSBWorld) -> None:
     # Finally, we need to set a completion condition for our world, defining what the player needs to win the game.
     # You can just set a completion condition directly like any other condition, referencing items the player receives:
-    world.multiworld.completion_condition[world.player] = lambda state: state.has_all(("Sword", "Shield"), world.player)
+    world.multiworld.completion_condition[world.player] = lambda state: state.has_all(
+        ("Sword", "Shield"), world.player)
 
     # In our case, we went for the Victory event design pattern (see create_events() in locations.py).
     # So lets undo what we just did, and instead set the completion condition to:
-    world.multiworld.completion_condition[world.player] = lambda state: state.has("Victory", world.player)
+    world.multiworld.completion_condition[world.player] = lambda state: state.has(
+        "Victory", world.player)

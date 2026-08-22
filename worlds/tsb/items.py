@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 from BaseClasses import Item, ItemClassification
 
 if TYPE_CHECKING:
-    from .world import APQuestWorld
+    from .world import TSBWorld
 
 # Every item must have a unique integer ID associated with it.
 # We will have a lookup from item name to ID here that, in world.py, we will import and bind to the world class.
@@ -24,7 +24,8 @@ ITEM_NAME_TO_ID = {
 # In our case, we will make a dictionary from item name to classification.
 DEFAULT_ITEM_CLASSIFICATIONS = {
     "Key": ItemClassification.progression,
-    "Sword": ItemClassification.progression | ItemClassification.useful,  # Items can have multiple classifications.
+    # Items can have multiple classifications.
+    "Sword": ItemClassification.progression | ItemClassification.useful,
     "Shield": ItemClassification.progression,
     "Hammer": ItemClassification.progression,
     "Health Upgrade": ItemClassification.useful,
@@ -35,14 +36,14 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
 
 # Each Item instance must correctly report the "game" it belongs to.
 # To make this simple, it is common practice to subclass the basic Item class and override the "game" field.
-class APQuestItem(Item):
-    game = "APQuest"
+class TSBItem(Item):
+    game = "The Sexy Brutale"
 
 
 # Ontop of our regular itempool, our world must be able to create arbitrary amounts of filler as requested by core.
 # To do this, it must define a function called world.get_filler_item_name(), which we will define in world.py later.
 # For now, let's make a function that returns the name of a random filler item here in items.py.
-def get_random_filler_item_name(world: APQuestWorld) -> str:
+def get_random_filler_item_name(world: TSBWorld) -> str:
     # APQuest has an option called "trap_chance".
     # This is the percentage chance that each filler item is a Math Trap instead of a Confetti Cannon.
     # For this purpose, we need to use a random generator.
@@ -55,7 +56,7 @@ def get_random_filler_item_name(world: APQuestWorld) -> str:
     return "Confetti Cannon"
 
 
-def create_item_with_correct_classification(world: APQuestWorld, name: str) -> APQuestItem:
+def create_item_with_correct_classification(world: TSBWorld, name: str) -> TSBItem:
     # Our world class must have a create_item() function that can create any of our items by name at any time.
     # So, we make this helper function that creates the item by name with the correct classification.
     # Note: This function's content could just be the contents of world.create_item in world.py directly,
@@ -67,11 +68,11 @@ def create_item_with_correct_classification(world: APQuestWorld, name: str) -> A
     if name == "Health Upgrade" and world.options.hard_mode:
         classification = ItemClassification.progression
 
-    return APQuestItem(name, classification, ITEM_NAME_TO_ID[name], world.player)
+    return TSBItem(name, classification, ITEM_NAME_TO_ID[name], world.player)
 
 
 # With those two helper functions defined, let's now get to actually creating and submitting our itempool.
-def create_all_items(world: APQuestWorld) -> None:
+def create_all_items(world: TSBWorld) -> None:
     # This is the function in which we will create all the items that this world submits to the multiworld item pool.
     # There must be exactly as many items as there are locations.
     # In our case, there are either six or seven locations.
@@ -92,11 +93,11 @@ def create_all_items(world: APQuestWorld) -> None:
     # Some items may only exist if the player enables certain options.
     # In our case, If the hammer option is enabled, the sixth item is the Hammer.
     # Otherwise, we add a filler Confetti Cannon.
-    if world.options.hammer:
-        # Once again, it is important to stress that even though the Hammer doesn't always exist,
-        # it must be present in the worlds item_name_to_id.
-        # Whether it is actually in the itempool is determined purely by whether we create and add the item here.
-        itempool.append(world.create_item("Hammer"))
+    # if world.options.hammer:
+    #     # Once again, it is important to stress that even though the Hammer doesn't always exist,
+    #     # it must be present in the worlds item_name_to_id.
+    #     # Whether it is actually in the itempool is determined purely by whether we create and add the item here.
+    #     itempool.append(world.create_item("Hammer"))
 
     # Archipelago requires that each world submits as many locations as it submits items.
     # This is where we can use our filler and trap items.
@@ -121,7 +122,8 @@ def create_all_items(world: APQuestWorld) -> None:
     # The number of locations is also easy to determine, but we have to be careful.
     # Just calling len(world.get_locations()) would report an incorrect number, because of our *event locations*.
     # What we actually want is the number of *unfilled* locations. Luckily, there is a helper method for this:
-    number_of_unfilled_locations = len(world.multiworld.get_unfilled_locations(world.player))
+    number_of_unfilled_locations = len(
+        world.multiworld.get_unfilled_locations(world.player))
 
     # Now, we just subtract the number of items from the number of locations to get the number of empty item slots.
     needed_number_of_filler_items = number_of_unfilled_locations - number_of_items
@@ -133,7 +135,8 @@ def create_all_items(world: APQuestWorld) -> None:
     # which must return the name of an infinitely repeatable filler item.
     # Defining this function enables the use of a helper function called world.create_filler().
     # You can just use this function directly to create as many filler items as you need to complete your itempool.
-    itempool += [world.create_filler() for _ in range(needed_number_of_filler_items)]
+    itempool += [world.create_filler()
+                 for _ in range(needed_number_of_filler_items)]
 
     # But... is that the right option for your game? Let's explore that.
     # For some games, the concepts of "regular itempool filler" and "additionally created filler" are different.
@@ -160,7 +163,7 @@ def create_all_items(world: APQuestWorld) -> None:
     # They will be sent as soon as they connect for the first time (depending on your client's item handling flag).
     # Players can add precollected items themselves via the generic "start_inventory" option.
     # If you want to add your own precollected items, you can do so via world.push_precollected().
-    if world.options.start_with_one_confetti_cannon:
-        # We're adding a filler item, but you can also add progression items to the player's precollected inventory.
-        starting_confetti_cannon = world.create_item("Confetti Cannon")
-        world.push_precollected(starting_confetti_cannon)
+    # if world.options.start_with_one_confetti_cannon:
+    #     # We're adding a filler item, but you can also add progression items to the player's precollected inventory.
+    #     starting_confetti_cannon = world.create_item("Confetti Cannon")
+    #     world.push_precollected(starting_confetti_cannon)

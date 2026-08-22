@@ -52,7 +52,7 @@ class TSBWorld(World):
 
     # There is always one region that the generator starts from & assumes you can always go back to.
     # This defaults to "Menu", but you can change it by overriding origin_region_name.
-    origin_region_name = "Front Entrance"
+    origin_region_name = "Overworld"
 
     # Our world class must have certain functions ("steps") that get called during generation.
     # The main ones are: create_regions, set_rules, create_items.
@@ -69,7 +69,7 @@ class TSBWorld(World):
 
     # Our world class must also have a create_item function that can create any one of our items by name at any time.
     # We also put this in a different file, the same one that create_items is in.
-    def create_item(self, name: str) -> items.APQuestItem:
+    def create_item(self, name: str) -> items.TSBItem:
         return items.create_item_with_correct_classification(self, name)
 
     # For features such as item links and panic-method start inventory, AP may ask your world to create extra filler.
@@ -86,6 +86,5 @@ class TSBWorld(World):
     def fill_slot_data(self) -> Mapping[str, Any]:
         # If you need access to the player's chosen options on the client side, there is a helper for that.
         return self.options.as_dict(
-            # "hammer", "extra_starting_chest", "confetti_explosiveness", "player_sprite"
-            "bonus_ending", "hard_mode",
+            "bonus_ending", "hard_mode", "cards_required", "shuffle_movement", "shuffle_knowledge", "shuffle_mirrors"
         )
