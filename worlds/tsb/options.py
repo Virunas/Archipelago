@@ -19,59 +19,59 @@ from Options import Choice, OptionGroup, PerGameCommonOptions, Range, Toggle
 # The default for a toggle is "off".
 # If you want a toggle to be on by default, you can use the "DefaultOnToggle" class instead of the "Toggle" class.
 
-class BonusEnding(Toggle):
-    """
-    Changes your goal from "save Lucas" to "collect x number of cards and talk to the demon in the Room of Old Habits."
-    The playing cards become progression, as they are now required to goal.
-    """
+# class BonusEnding(Toggle):
+#     """
+#     Changes your goal from "save Lucas" to "collect x number of cards and talk to the demon in the Room of Old Habits."
+#     The playing cards become progression, as they are now required to goal.
+#     """
 
-#     # The docstring of an option is used as the description on the website and in the template yaml.
+# #     # The docstring of an option is used as the description on the website and in the template yaml.
 
-#     # You'll also want to set a display name, which will determine what the option is called on the website.
-    display_name = "Bonus Ending"
-
-
-class HardMode(Toggle):
-    """
-    Makes the game harder by killing you on immediate contact with an enemy, instead of draining health over time.
-    """
-    display_name = "Hard Mode"
+# #     # You'll also want to set a display name, which will determine what the option is called on the website.
+#     display_name = "Bonus Ending"
 
 
-class ShuffleMovement(Toggle):
-    """
-    Shuffles the ability to peer through doors and hide in closets.
-    """
-
-    display_name = "Shuffle Movement"
-
-
-class ShuffleKnowledge(Toggle):
-    """
-    Shuffles the things you permanently learn like secret passages and codes.
-    """
-
-    display_name = "Shuffle Knowledge"
+# class HardMode(Toggle):
+#     """
+#     Makes the game harder by killing you on immediate contact with an enemy, instead of draining health over time.
+#     """
+#     display_name = "Hard Mode"
 
 
-class ShuffleMirrors(Toggle):
-    """
-    Randomize which mirrors are connected to each other.
-    Warp connections are still 'coupled', i.e. if mirror A warps to mirror B, then B will take you back to A.
-    """
-    display_name = "Shuffle Mirrors"
+# class ShuffleMovement(Toggle):
+#     """
+#     Shuffles the ability to peer through doors and hide in closets.
+#     """
+
+#     display_name = "Shuffle Movement"
 
 
-class CardsRequired(Range):
-    """
-    The number of cards required to complete the bonus ending.
-    """
+# class ShuffleKnowledge(Toggle):
+#     """
+#     Shuffles the things you permanently learn like secret passages and codes.
+#     """
 
-    display_name = "Cards Required"
+#     display_name = "Shuffle Knowledge"
 
-    range_start = 1
-    range_end = 52
-    default = 52
+
+# class ShuffleMirrors(Toggle):
+#     """
+#     Randomize which mirrors are connected to each other.
+#     Warp connections are still 'coupled', i.e. if mirror A warps to mirror B, then B will take you back to A.
+#     """
+#     display_name = "Shuffle Mirrors"
+
+
+# class CardsRequired(Range):
+#     """
+#     The number of cards required to complete the bonus ending.
+#     """
+
+#     display_name = "Cards Required"
+
+#     range_start = 1
+#     range_end = 52
+#     default = 52
 
 
 class TrapChance(Range):
@@ -126,42 +126,41 @@ class TrapChance(Range):
 # This is in the format "option_name_in_snake_case: OptionClassName".
 @dataclass
 class TSBOptions(PerGameCommonOptions):
-    bonus_ending: BonusEnding
-    hard_mode: HardMode
-    shuffle_movement: ShuffleMovement
-    shuffle_knowledge: ShuffleKnowledge
-    shuffle_mirrors: ShuffleMirrors
-    cards_required: CardsRequired
+    # bonus_ending: BonusEnding
+    # hard_mode: HardMode
+    # shuffle_movement: ShuffleMovement
+    # shuffle_knowledge: ShuffleKnowledge
+    # shuffle_mirrors: ShuffleMirrors
+    # cards_required: CardsRequired
     trap_chance: TrapChance
 
+    # If we want to group our options by similar type, we can do so as well. This looks nice on the website.
+    # option_groups = [
+    #     # OptionGroup(
+    #     #     "Gameplay Options",
+    #     #     [BonusEnding, HardMode, CardsRequired,
+    #     #         ShuffleMovement, ShuffleKnowledge, ShuffleMirrors, TrapChance],
+    #     # ),
+    # ]
 
-# If we want to group our options by similar type, we can do so as well. This looks nice on the website.
-option_groups = [
-    OptionGroup(
-        "Gameplay Options",
-        [BonusEnding, HardMode, CardsRequired,
-            ShuffleMovement, ShuffleKnowledge, ShuffleMirrors, TrapChance],
-    ),
-]
-
-# Finally, we can define some option presets if we want the player to be able to quickly choose a specific "mode".
-option_presets = {
-    "standard": {
-        "hard_mode": False,
-        "bonus_ending": False,
-        "cards_required": 52,
-        "shuffle_movement": False,
-        "shuffle_knowledge": False,
-        "shuffle_mirrors": False,
-        "trap_chance": 0,
-    },
-    "advanced": {
-        "hard_mode": True,
-        "bonus_ending": True,
-        "cards_required": 52,
-        "shuffle_movement": True,
-        "shuffle_knowledge": True,
-        "shuffle_mirrors": True,
-        "trap_chance": 5,
-    },
+    # Finally, we can define some option presets if we want the player to be able to quickly choose a specific "mode".
+    # option_presets = {
+    #     "standard": {
+    #         # "hard_mode": False,
+    #         # "bonus_ending": False,
+    #         # "cards_required": 52,
+    #         # "shuffle_movement": False,
+    #         # "shuffle_knowledge": True,
+    #         # "shuffle_mirrors": False,
+    #         # "trap_chance": 0,
+    #     },
+    # "advanced": {
+    #     "hard_mode": True,
+    #     "bonus_ending": True,
+    #     "cards_required": 52,
+    #     "shuffle_movement": True,
+    #     "shuffle_knowledge": True,
+    #     "shuffle_mirrors": True,
+    #     "trap_chance": 5,
+    # },
 }

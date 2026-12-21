@@ -48,10 +48,10 @@ def create_all_locations(world: TSBWorld) -> None:
 def create_regular_locations(world: TSBWorld) -> None:
     # Finally, we need to put the Locations ("checks") into their regions.
     # Once again, before we do anything, we can grab our regions we created by using world.get_region()
-    overworld = world.get_region("Overworld")
-    top_left_room = world.get_region("Top Left Room")
-    bottom_right_room = world.get_region("Bottom Right Room")
-    right_room = world.get_region("Right Room")
+    hub = world.get_region("Hub")
+    guest_room = world.get_region("Guest Room")
+    music_room = world.get_region("Music Room")
+    theater_room = world.get_region("Theater")
 
     # One way to create locations is by just creating them directly via their constructor.
     bottom_left_chest = TSBLocation(

@@ -52,8 +52,8 @@ def get_random_filler_item_name(world: TSBWorld) -> str:
     # This ensures that generating with the same generator seed twice yields the same output.
     # DO NOT use a bare random object from Python's built-in random module.
     if world.random.randint(0, 99) < world.options.trap_chance:
-        return "Math Trap"
-    return "Confetti Cannon"
+        return "Health Trap"
+    return "Playing Card"
 
 
 def create_item_with_correct_classification(world: TSBWorld, name: str) -> TSBItem:
@@ -65,8 +65,8 @@ def create_item_with_correct_classification(world: TSBWorld, name: str) -> TSBIt
 
     # It is perfectly normal and valid for an item's classification to differ based on the player's options.
     # In our case, Health Upgrades are only relevant to logic (and thus labeled as "progression") in hard mode.
-    if name == "Health Upgrade" and world.options.hard_mode:
-        classification = ItemClassification.progression
+    # if name == "Health Upgrade" and world.options.hard_mode:
+    #     classification = ItemClassification.progression
 
     return TSBItem(name, classification, ITEM_NAME_TO_ID[name], world.player)
 
@@ -83,11 +83,54 @@ def create_all_items(world: TSBWorld) -> None:
     # First, we create a list containing all the items that always exist.
 
     itempool: list[Item] = [
-        world.create_item("Key"),
-        world.create_item("Sword"),
-        world.create_item("Shield"),
-        world.create_item("Health Upgrade"),
-        world.create_item("Health Upgrade"),
+        world.create_item("Pocket Watch Repair"),
+        world.create_item("Blank Cartridge"),
+        world.create_item("Lighter"),
+        world.create_item("Vinyl Interaction"),
+        world.create_item("Signet Ring"),
+        world.create_item("Empowered Signet Ring"),
+        world.create_item("Casino Key"),
+        world.create_item("Guest Room Key"),  # Wilow key in files
+        world.create_item("Music Room Key"),
+        world.create_item("Theater Clock Activation"),
+        world.create_item("Library Key"),
+        world.create_item("Heaven and Hell Key"),
+        world.create_item("Basement Clock Activation"),
+        world.create_item("Bone Key"),
+        world.create_item("Hungry Charm"),
+        world.create_item("Storage Closet Key"),
+        world.create_item("Statue Arm"),
+        world.create_item("Roulette Ball"),
+        world.create_item("Monster Key"),
+        world.create_item("Empty Goblet"),
+        world.create_item("Wire Cutters"),
+        world.create_item("Red Flower"),
+        world.create_item("Orange Flower"),
+        world.create_item("Green Flower"),
+        world.create_item("Bright Green Flower"),
+        world.create_item("Dark Blue Flower"),  # cream in files
+        world.create_item("Blue Flower"),
+        world.create_item("Purple Flower"),
+        world.create_item("Light Purple Flower"),
+        world.create_item("Light Grey Flower"),
+        world.create_item("Gold Flower"),
+        world.create_item("Power: Improved Hearing"),
+        world.create_item("Power: Ghost Vision"),
+        world.create_item("Power: Siren Smash"),
+        world.create_item("Power: Lockpick"),
+        # Mirror Walk also lets you see where everyone is always
+        world.create_item("Power: Mirror Walk"),
+        world.create_item("Knowledge: CCTV Code"),
+        world.create_item("Knowledge: Casino Hallway Code"),
+        world.create_item("Knowledge: Hungry Charm Feeding"),
+        world.create_item("Knowledge: Candle Room Door"),
+        world.create_item("Knowledge: Theater Circuit Breaker"),
+        world.create_item("Knowledge: Library Atrium Secret Door"),
+        world.create_item("Knowledge: Library Shortcut"),
+        world.create_item("Knowledge: Bar Shortcut"),
+        world.create_item("Knowledge: Bar Secret Password"),
+        world.create_item("Knowledge: Basement Shortcut"),
+        world.create_item("Knowledge: Statue Arm Location"),
     ]
 
     # Some items may only exist if the player enables certain options.
