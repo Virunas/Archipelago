@@ -38,15 +38,34 @@ def create_all_regions(world: TSBWorld) -> None:
     heaven_hell = Region("Heaven & Hell", world.player, world.multiworld)
     basement_main = Region("Basement Main", world.player, world.multiworld)
     basement_secret_room = Region(
-        "Basement Secret Room", world.player, world.multiworld)
+        "Basement Secret Room", world.player, world.multiworld
+    )
     basement_mirror_hub = Region(
-        "Basement Mirror Hub", world.player, world.multiworld)
+        "Basement Mirror Hub", world.player, world.multiworld
+    )
     chapel = Region("Chapel", world.player, world.multiworld)
     clocktower = Region("Clock Tower", world.player, world.multiworld)
 
     # Let's put all these regions in a list.
-    regions = [entrance, garden, garden_shack, casino_staff, guest_room, music_room, theatre, bar_cellar,
-               bar_vip, library_front, library_back, heaven_hell, basement_main, basement_secret_room, basement_mirror_hub, chapel, clocktower]
+    regions = [
+        entrance,
+        garden,
+        garden_shack,
+        casino_staff,
+        guest_room,
+        music_room,
+        theatre,
+        bar_cellar,
+        bar_vip,
+        library_front,
+        library_back,
+        heaven_hell,
+        basement_main,
+        basement_secret_room,
+        basement_mirror_hub,
+        chapel,
+        clocktower,
+    ]
 
     # Some regions may only exist if the player enables certain options.
     # In our case, the Hammer locks the top middle chest in its own room if the hammer option is enabled.
@@ -99,18 +118,44 @@ def connect_regions(world: TSBWorld) -> None:
     entrance.connect(theatre, "Entrance to Theatre")
     entrance.connect(basement_main, "Entrance to Basement Main")
     entrance.connect(bar_cellar, "Entrance to Bar Cellar")
-    bar_cellar.connect(entrance, "Bar Cellar to Entrance")
     entrance.connect(library_front, "Entrance to Library Front")
     garden.connect(garden_shack, "Garden to Garden Shack")
     entrance.connect(casino_staff, "Entrance to Casino Staff Area")
-    casino_staff.connect(basement_mirror_hub, "Casino Staff Area to Basement Mirror Hub")
+    casino_staff.connect(
+        basement_mirror_hub, "Casino Staff Area to Basement Mirror Hub"
+    )
     guest_room.connect(music_room, "Guest Room to Music Room")
     guest_room.connect(theatre, "Guest Room to Theatre")
-    # guest_room.connect(entrance, "Guest Room to Entrance", lambda state: state.has("Power: Improved Hearing", world.player))
-    # needs testing, but should be required to have improved hearing to go back to entrance from guest room
 
-    basement_mirror_hub.connect(casino_staff, "Basement Mirror Hub to Casino Staff Area")
+    basement_mirror_hub.connect(
+        casino_staff, "Basement Mirror Hub to Casino Staff Area"
+    )
     basement_mirror_hub.connect(theatre, "Basement Mirror Hub to Theatre")
+    basement_mirror_hub.connect(
+        basement_main, "Basement Mirror Hub to Basement Main"
+    )
+    basement_mirror_hub.connect(
+        library_front, "Basement Mirror Hub to Library Front"
+    )
+    basement_mirror_hub.connect(
+        guest_room, "Basement Mirror Hub to Guest Room"
+    )
+    basement_main.connect(
+        basement_mirror_hub, "Basement Main to Basement Mirror Hub"
+    )
+    basement_main.connect(
+        basement_secret_room, "Basement Main to Basement Secret Room"
+    )
+    chapel.connect(clocktower, "Chapel to Clock Tower")
+    entrance.connect(heaven_hell, "Entrance to Heaven & Hell")
+    library_back.connect(heaven_hell, "Library Back to Heaven & Hell")
+    library_front.connect(library_back, "Library Front to Library Back")
+    library_front.connect(
+        basement_mirror_hub, "Library Front to Basement Mirror Hub"
+    )
+    guest_room.connect(
+        basement_mirror_hub, "Guest Room to Basement Mirror Hub"
+    )
 
     # Some Entrances may only exist if the player enables certain options.
     # In our case, the Hammer locks the top middle chest in its own room if the hammer option is enabled.

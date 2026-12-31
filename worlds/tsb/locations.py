@@ -13,16 +13,54 @@ if TYPE_CHECKING:
 # We will have a lookup from location name to ID here that, in world.py, we will import and bind to the world class.
 # Even if a location doesn't exist on specific options, it must be present in this lookup.
 LOCATION_NAME_TO_ID = {
-    "Top Left Room Chest": 1,
-    "Top Middle Chest": 2,
-    "Bottom Left Chest": 3,
-    "Bottom Left Extra Chest": 4,
-    "Bottom Right Room Left Chest": 5,
-    "Bottom Right Room Right Chest": 6,
-    # Location IDs don't need to be sequential, as long as they're unique and greater than 0.
-    "Right Room Enemy Drop": 10,
-    "Flame Door Location": None
+    "Pocket Watch Repaired": 1,
+    "Blank Cartridge Found": 2,
+    "Lighter Found": 3,
+    "Vinyl Interaction Completed": 4,
+    "Signet Ring Found": 5,
+    "Empowered Signet Ring Found": 6,
+    "Casino Key Found": 7,
+    "Guest Room Key Found": 8,
+    "Music Room Key Found": 9,
+    "Library Key Found": 11,
+    "Heaven and Hell Key Found": 12,
+    "Aurum and Thanos Saved": 13,
+    "Bone Key Found": 14,
+    "Hungry Charm Found": 15,
+    "Storage Closet Key Found": 16,
+    "Statue Arm Found": 17,
+    "Roulette Ball Found": 18,
+    "Monster Key Found": 19,
+    "Empty Goblet Found": 20,
+    "Wire Cutters Found": 21,
+    "Red Flower Found": 22,
+    "Orange Flower Found": 23,
+    "Green Flower Found": 24,
+    "Bright Green Flower Found": 25,
+    "Dark Blue Flower Found": 26,
+    "Blue Flower Found": 27,
+    "Purple Flower Found": 28,
+    "Light Purple Flower Found": 29,
+    "Light Grey Flower Found": 30,
+    "Gold Flower Found": 31,
+    "Clay and Trinity Saved": 32,
+    "Willow Blue Saved": 33,
+    "Tequila Belle Saved": 34,
+    "Redd and Greyson Saved": 35,
+    "Eleanor Spoken To": 36,
+    "CCTV Code Learned": 37,
+    "Casino Hallway Code Learned": 38,
+    "Hungry Charm Feeding Learned": 39,
+    "Candle Room Door Clue Found": 40,
+    "Theatre Circuit Breaker Clue Found": 41,
+    "Library Atrium Secret Door Clue Found": 42,
+    "Library Shortcut Clue Found": 43,
+    "Bar Shortcut Clue Found": 44,
+    "Bar Secret Password Learned": 45,
+    "Basement Shortcut Clue Found": 46,
+    "Statue Arm Location Clue Found": 47,
 }
+# Location IDs don't need to be sequential, as long as they're unique and greater than 0.
 
 
 # Each Location instance must correctly report the "game" it belongs to.
@@ -50,36 +88,49 @@ def create_regular_locations(world: TSBWorld) -> None:
     # Finally, we need to put the Locations ("checks") into their regions.
     # Once again, before we do anything, we can grab our regions we created by using world.get_region()
     entrance = world.get_region("Entrance")
+    garden = world.get_region("Garden")
+    garden_shack = world.get_region("Garden Shack")
+    casino_staff = world.get_region("Casino Staff Area")
     guest_room = world.get_region("Guest Room")
     music_room = world.get_region("Music Room")
-    theater_room = world.get_region("Theater")
+    theatre = world.get_region("Theatre")
+    bar_cellar = world.get_region("Bar Cellar")
+    bar_vip = world.get_region("Bar VIP")
+    library_front = world.get_region("Library Front")
+    library_back = world.get_region("Library Back")
+    heaven_hell = world.get_region("Heaven & Hell")
+    basement_main = world.get_region("Basement Main")
+    basement_secret_room = world.get_region("Basement Secret Room")
+    basement_mirror_hub = world.get_region("Basement Mirror Hub")
+    chapel = world.get_region("Chapel")
+    clocktower = world.get_region("Clock Tower")
 
     # One way to create locations is by just creating them directly via their constructor.
-    bottom_left_chest = TSBLocation(
-        world.player, "Bottom Left Chest", world.location_name_to_id[
-            "Bottom Left Chest"], entrance
-    )
+    # casino_key_found = TSBLocation(
+    #     world.player, "Casino Key Found", world.location_name_to_id[
+    #         "Casino Key Found"], entrance
+    # )
 
-    # You can then add them to the region.
-    entrance.locations.append(bottom_left_chest)
+    # # # You can then add them to the region.
+    # entrance.locations.append(casino_key_found)
 
     # A simpler way to do this is by using the region.add_locations helper.
     # For this, you need to have a dict of location names to their IDs (i.e. a subset of location_name_to_id)
     # Aha! So that's why we made that "get_location_names_with_ids" helper method earlier.
     # You also need to pass your overridden Location class.
-    bottom_right_room_locations = get_location_names_with_ids(
-        ["Bottom Right Room Left Chest", "Bottom Right Room Right Chest"]
+    entrance_locations = get_location_names_with_ids(
+        ["Casino Key Found", "CCTV Code Learned"]
     )
-    bottom_right_room.add_locations(
-        bottom_right_room_locations, TSBLocation)
+    entrance.add_locations(
+        entrance_locations, TSBLocation)
 
-    top_left_room_locations = get_location_names_with_ids(
-        ["Top Left Room Chest"])
-    top_left_room.add_locations(top_left_room_locations, TSBLocation)
+    # top_left_room_locations = get_location_names_with_ids(
+    #     ["Top Left Room Chest"])
+    # top_left_room.add_locations(top_left_room_locations, TSBLocation)
 
-    right_room_locations = get_location_names_with_ids(
-        ["Right Room Enemy Drop"])
-    right_room.add_locations(right_room_locations, TSBLocation)
+    # right_room_locations = get_location_names_with_ids(
+    #     ["Right Room Enemy Drop"])
+    # right_room.add_locations(right_room_locations, TSBLocation)
 
     # Locations may be in different regions depending on the player's options.
     # In our case, the hammer option puts the Top Middle Chest into its own room called Top Middle Room.
@@ -111,7 +162,7 @@ def create_events(world: TSBWorld) -> None:
     # It is treated during generation like any other location, but then it is discarded.
     # This location cannot be "sent" and its item cannot be "received", but the item can be used in logic rules.
     # Since we are creating more locations and adding them to regions, we need to grab those regions again first.
-    final_boss_room = world.get_region("Final Boss Room")
+    clocktower = world.get_region("Clock Tower")
     heaven_hell = world.get_region("Heaven & Hell")
 
     # One way to create an event is simply to use one of the normal methods of creating a location.
@@ -131,12 +182,11 @@ def create_events(world: TSBWorld) -> None:
         "Empowered Ring Removed Fire", ItemClassification.progression, None, world.player)
     empowered_ring_used.place_locked_item(fire_removed_item)
 
-    empowered_ring_used.access_rule
     # A way simpler way to do create an event location/item pair is by using the region.create_event helper.
     # Luckily, we have another event we want to create: The Victory event.
     # We will use this event to track whether the player can win the game.
     # The Victory event is a completely optional abstraction - This will be discussed more in set_rules().
-    final_boss_room.add_event(
+    clocktower.add_event(
         "Lucas Saved", "Victory", location_type=TSBLocation, item_type=items.TSBItem
     )
 

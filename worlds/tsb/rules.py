@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from BaseClasses import CollectionState
-from rule_builder.rules import Has
+from rule_builder.rules import Has, HasAll
 from worlds.generic.Rules import add_rule, set_rule
 
 if TYPE_CHECKING:
@@ -46,10 +46,29 @@ def set_all_entrance_rules(world: TSBWorld) -> None:
                    Has("Power: Ghost Vision"))
     world.set_rule(world.get_entrance("Guest Room to Theatre"),
                    Has("Empowered Ring Removed Fire"))
+    world.set_rule(world.get_entrance("Guest Room to Basement Mirror Hub"),
+                   HasAll("Power: Mirror Walk", "Empowered Ring Removed Fire"))
     world.set_rule(world.get_entrance("Basement Mirror Hub to Casino Staff Area"),
                    Has("Power: Mirror Walk"))
     world.set_rule(world.get_entrance("Basement Mirror Hub to Theatre"),
                    Has("Power: Mirror Walk"))
+    world.set_rule(world.get_entrance(
+        "Basement Main to Basement Secret Room"),
+        HasAll(
+            "Statue Arm",
+            "Empty Goblet",
+            "Red Flower",
+            "Orange Flower",
+            "Green Flower",
+            "Bright Green Flower",
+            "Dark Blue Flower",
+            "Blue Flower",
+            "Purple Flower",
+            "Light Purple Flower",
+            "Light Grey Flower",
+            "Gold Flower",
+    ),
+    )
 
 
 def set_all_location_rules(world: TSBWorld) -> None:
@@ -64,7 +83,9 @@ def set_all_location_rules(world: TSBWorld) -> None:
 
     # Sometimes, you may want to have different rules depending on the player's chosen options.
     # There is a wrong way to do this, and a right way to do this. Let's do the wrong way first.
-    right_room_enemy = world.get_location("Right Room Enemy Drop")
+    world.set_rule(world.get_location(
+        "Empowered Signet Ring Used in Heaven & Hell"), Has("Empowered Signet Ring"))
+    # right_room_enemy = world.get_location("Right Room Enemy Drop")
 
     # DON'T DO THIS!!!!
     # set_rule(
@@ -91,40 +112,40 @@ def set_all_location_rules(world: TSBWorld) -> None:
     # Well, we can achieve this by doing the "if world.options.hard_mode" check outside the set_rule call,
     # and instead having two *different* set_rule calls depending on which case we're in.
 
-    if world.options.hard_mode:
-        # If you have multiple conditions, you can obviously chain them via "or" or "and".
-        # However, there are also the nice helper functions "state.has_any" and "state.has_all".
-        set_rule(
-            right_room_enemy,
-            lambda state: (
-                state.has("Sword", world.player) and state.has_any(
-                    ("Shield", "Health Upgrade"), world.player)
-            ),
-        )
-    else:
-        set_rule(right_room_enemy, lambda state: state.has(
-            "Sword", world.player))
+    # if world.options.hard_mode:
+    #     # If you have multiple conditions, you can obviously chain them via "or" or "and".
+    #     # However, there are also the nice helper functions "state.has_any" and "state.has_all".
+    #     set_rule(
+    #         right_room_enemy,
+    #         lambda state: (
+    #             state.has("Sword", world.player) and state.has_any(
+    #                 ("Shield", "Health Upgrade"), world.player)
+    #         ),
+    #     )
+    # else:
+    #     set_rule(right_room_enemy, lambda state: state.has(
+    #         "Sword", world.player))
 
-    # Another way to chain multiple conditions is via the add_rule function.
-    # This makes the access rules a bit slower though, so it should only be used if your structure justifies it.
-    # In our case, it's pretty useful because hard mode and easy mode have different requirements.
-    final_boss = world.get_location("Final Boss Defeated")
+    # # Another way to chain multiple conditions is via the add_rule function.
+    # # This makes the access rules a bit slower though, so it should only be used if your structure justifies it.
+    # # In our case, it's pretty useful because hard mode and easy mode have different requirements.
+    # final_boss = world.get_location("Final Boss Defeated")
 
-    # For the "known" requirements, it's still better to chain them using a normal "and" condition.
-    add_rule(final_boss, lambda state: state.has_all(
-        ("Sword", "Shield"), world.player))
+    # # For the "known" requirements, it's still better to chain them using a normal "and" condition.
+    # add_rule(final_boss, lambda state: state.has_all(
+    #     ("Sword", "Shield"), world.player))
 
-    if world.options.hard_mode:
-        # You can check for multiple copies of an item by using the optional count parameter of state.has().
-        add_rule(final_boss, lambda state: state.has(
-            "Health Upgrade", world.player, 2))
+    # if world.options.hard_mode:
+    #     # You can check for multiple copies of an item by using the optional count parameter of state.has().
+    #     add_rule(final_boss, lambda state: state.has(
+    #         "Health Upgrade", world.player, 2))
 
 
 def set_completion_condition(world: TSBWorld) -> None:
     # Finally, we need to set a completion condition for our world, defining what the player needs to win the game.
     # You can just set a completion condition directly like any other condition, referencing items the player receives:
     world.multiworld.completion_condition[world.player] = lambda state: state.has_all(
-        ("Sword", "Shield"), world.player)
+        ("Wire Cutters", "Shield"), world.player)
 
     # In our case, we went for the Victory event design pattern (see create_events() in locations.py).
     # So lets undo what we just did, and instead set the completion condition to:
