@@ -13,52 +13,50 @@ if TYPE_CHECKING:
 # We will have a lookup from location name to ID here that, in world.py, we will import and bind to the world class.
 # Even if a location doesn't exist on specific options, it must be present in this lookup.
 LOCATION_NAME_TO_ID = {
-    "Pocket Watch Repaired": 1,
-    "Blank Cartridge Found": 2,
-    "Lighter Found": 3,
-    "Vinyl Interaction Completed": 4,
-    "Signet Ring Found": 5,
-    "Empowered Signet Ring Found": 6,
-    "Casino Key Found": 7,
-    "Guest Room Key Found": 8,
-    "Music Room Key Found": 9,
-    "Library Key Found": 11,
-    "Heaven and Hell Key Found": 12,
-    "Aurum and Thanos Saved": 13,
-    "Bone Key Found": 14,
-    "Hungry Charm Found": 15,
-    "Storage Closet Key Found": 16,
-    "Statue Arm Found": 17,
-    "Roulette Ball Found": 18,
-    "Monster Key Found": 19,
-    "Empty Goblet Found": 20,
-    "Wire Cutters Found": 21,
-    "Red Flower Found": 22,
-    "Orange Flower Found": 23,
-    "Green Flower Found": 24,
-    "Bright Green Flower Found": 25,
-    "Dark Blue Flower Found": 26,
-    "Blue Flower Found": 27,
-    "Purple Flower Found": 28,
-    "Light Purple Flower Found": 29,
-    "Light Grey Flower Found": 30,
-    "Gold Flower Found": 31,
-    "Clay and Trinity Saved": 32,
-    "Willow Blue Saved": 33,
-    "Tequila Belle Saved": 34,
-    "Redd and Greyson Saved": 35,
-    "Eleanor Spoken To": 36,
-    "CCTV Code Learned": 37,
-    "Casino Hallway Code Learned": 38,
-    "Hungry Charm Feeding Learned": 39,
-    "Candle Room Door Clue Found": 40,
-    "Theatre Circuit Breaker Clue Found": 41,
-    "Library Atrium Secret Door Clue Found": 42,
-    "Library Shortcut Clue Found": 43,
-    "Bar Shortcut Clue Found": 44,
-    "Bar Secret Password Learned": 45,
-    "Basement Shortcut Clue Found": 46,
-    "Statue Arm Location Clue Found": 47,
+    "Eleanor Spoken To": 1,
+    "Found Bar Shortcut": 2,
+    "Found Basement Shortcut": 3,
+    "Found Blank Cartridge": 4,
+    "Found Blue Flower": 5,
+    "Found Bone Key": 6,
+    "Found Bright Green Flower": 7,
+    "Found Willow's Lair Secret Door": 8,
+    "Found Casino Key": 9,
+    "Found Dark Blue Flower": 10,
+    "Found Empowered Signet Ring": 11,
+    "Found Empty Goblet": 12,
+    "Found Gold Flower": 13,
+    "Found Green Flower": 14,
+    "Found Guest Room Key": 15,
+    "Found Heaven and Hell Key": 16,
+    "Found Hungry Charm": 17,
+    "Found Library Atrium Secret Door": 18,
+    "Found Library Key": 19,
+    "Found Library Shortcut": 20,
+    "Found Light Grey Flower": 21,
+    "Found Light Purple Flower": 22,
+    "Found Lighter": 23,
+    "Found Music Room Key": 24,
+    "Found Orange Flower": 25,
+    "Found Purple Flower": 26,
+    "Found Red Flower": 27,
+    "Found Roulette Ball": 28,
+    "Found Signet Ring": 29,
+    "Found Statue Arm": 30,
+    "Found Statue Arm Location": 31,
+    "Found Storage Closet Key": 32,
+    "Found Theatre Circuit Breaker": 33,
+    "Found Wire Cutters": 34,
+    "Learned Bar Secret Password": 35,
+    "Learned Casino Hallway Code": 36,
+    "Learned CCTV Code": 37,
+    "Learned Hungry Charm Feeding": 38,
+    "Saved Aurum & Thanos": 39,
+    "Saved Clay & Trinity": 40,
+    "Saved Redd & Greyson": 41,
+    "Saved Reginald Sixpence": 42,
+    "Saved Tequila Belle": 43,
+    "Saved Willow Blue": 44,
 }
 # Location IDs don't need to be sequential, as long as they're unique and greater than 0.
 
@@ -107,8 +105,8 @@ def create_regular_locations(world: TSBWorld) -> None:
 
     # One way to create locations is by just creating them directly via their constructor.
     # casino_key_found = TSBLocation(
-    #     world.player, "Casino Key Found", world.location_name_to_id[
-    #         "Casino Key Found"], entrance
+    #     world.player, "Found Casino Key", world.location_name_to_id[
+    #         "Found Casino Key"], entrance
     # )
 
     # # # You can then add them to the region.
@@ -119,39 +117,152 @@ def create_regular_locations(world: TSBWorld) -> None:
     # Aha! So that's why we made that "get_location_names_with_ids" helper method earlier.
     # You also need to pass your overridden Location class.
     entrance_locations = get_location_names_with_ids(
-        ["Casino Key Found", "CCTV Code Learned"]
+        ["Found Casino Key",
+         "Learned CCTV Code",
+         "Learned Bar Secret Password",
+         ]
     )
     entrance.add_locations(
         entrance_locations, TSBLocation)
+    garden_locations = get_location_names_with_ids(
+        ["Eleanor Spoken To",
+         "Found Empowered Signet Ring",
+         ]
+    )
+    garden.add_locations(
+        garden_locations, TSBLocation)
 
-    # top_left_room_locations = get_location_names_with_ids(
-    #     ["Top Left Room Chest"])
-    # top_left_room.add_locations(top_left_room_locations, TSBLocation)
+    guest_room.add_locations(
+        get_location_names_with_ids([
+            "Found Guest Room Key",
+            "Found Hungry Charm",
+            "Learned Hungry Charm Feeding",
+            "Found Bone Key",
+            "Found Willow's Lair Secret Door",
+            "Saved Willow Blue",
+        ]),
+        TSBLocation,
+    )
 
-    # right_room_locations = get_location_names_with_ids(
-    #     ["Right Room Enemy Drop"])
-    # right_room.add_locations(right_room_locations, TSBLocation)
+    music_room.add_locations(
+        get_location_names_with_ids([
+            "Found Storage Closet Key",
+            "Found Music Room Key",
+            "Saved Tequila Belle",
+        ]),
+        TSBLocation,
+    )
 
-    # Locations may be in different regions depending on the player's options.
-    # In our case, the hammer option puts the Top Middle Chest into its own room called Top Middle Room.
-    # top_middle_room_locations = get_location_names_with_ids(
-    #     ["Top Middle Chest"])
-    # if world.options.hammer:
-    #     top_middle_room = world.get_region("Top Middle Room")
-    #     top_middle_room.add_locations(
-    #         top_middle_room_locations, TSBLocation)
-    # else:
-    #     overworld.add_locations(top_middle_room_locations, TSBLocation)
+    theatre.add_locations(
+        get_location_names_with_ids([
+            "Found Lighter",
+            "Found Theatre Circuit Breaker",
+            "Saved Redd & Greyson",
+        ]),
+        TSBLocation,
+    )
 
-    # # Locations may exist only if the player enables certain options.
-    # # In our case, the extra_starting_chest option adds the Bottom Left Extra Chest location.
-    # if world.options.extra_starting_chest:
-    #     # Once again, it is important to stress that even though the Bottom Left Extra Chest location doesn't always
-    #     # exist, it must still always be present in the world's location_name_to_id.
-    #     # Whether the location actually exists in the seed is purely determined by whether we create and add it here.
-    #     bottom_left_extra_chest = get_location_names_with_ids(
-    #         ["Bottom Left Extra Chest"])
-    #     overworld.add_locations(bottom_left_extra_chest, TSBLocation)
+    casino_staff.add_locations(
+        get_location_names_with_ids([
+            "Learned Casino Hallway Code",
+        ]),
+        TSBLocation,
+    )
+
+    bar_cellar.add_locations(
+        get_location_names_with_ids([
+            "Found Bar Shortcut",
+        ]),
+        TSBLocation,
+    )
+
+    library_front.add_locations(
+        get_location_names_with_ids([
+            "Found Library Key",
+            "Found Library Atrium Secret Door",
+            "Found Library Shortcut",
+        ]),
+        TSBLocation,
+    )
+
+    heaven_hell.add_locations(
+        get_location_names_with_ids([
+            "Found Heaven and Hell Key",
+            "Found Statue Arm",  # Add rule to find it in basement main
+            "Found Statue Arm Location",
+            "Saved Aurum & Thanos",
+        ]),
+        TSBLocation,
+    )
+
+    basement_main.add_locations(
+        get_location_names_with_ids([
+            "Found Basement Shortcut",
+            "Found Roulette Ball",
+            "Found Empty Goblet",
+            "Found Red Flower",
+            "Found Orange Flower",
+            "Found Green Flower",
+            "Found Bright Green Flower",
+            "Found Dark Blue Flower",
+            "Found Blue Flower",
+            "Found Purple Flower",
+            "Found Light Purple Flower",
+            "Found Light Grey Flower",
+            "Found Gold Flower",
+        ]),
+        TSBLocation,
+    )
+
+    basement_secret_room.add_locations(
+        get_location_names_with_ids([
+            "Found Signet Ring",
+        ]),
+        TSBLocation,
+    )
+
+    chapel.add_locations(
+        get_location_names_with_ids([
+            "Found Blank Cartridge",
+            "Saved Reginald Sixpence",
+        ]),
+        TSBLocation,
+    )
+    clocktower.add_locations(
+        get_location_names_with_ids([
+            "Found Wire Cutters",
+        ]),
+        TSBLocation,
+    )
+
+# top_left_room_locations = get_location_names_with_ids(
+#     ["Top Left Room Chest"])
+# top_left_room.add_locations(top_left_room_locations, TSBLocation)
+
+# right_room_locations = get_location_names_with_ids(
+#     ["Right Room Enemy Drop"])
+# right_room.add_locations(right_room_locations, TSBLocation)
+
+# Locations may be in different regions depending on the player's options.
+# In our case, the hammer option puts the Top Middle Chest into its own room called Top Middle Room.
+# top_middle_room_locations = get_location_names_with_ids(
+#     ["Top Middle Chest"])
+# if world.options.hammer:
+#     top_middle_room = world.get_region("Top Middle Room")
+#     top_middle_room.add_locations(
+#         top_middle_room_locations, TSBLocation)
+# else:
+#     overworld.add_locations(top_middle_room_locations, TSBLocation)
+
+# # Locations may exist only if the player enables certain options.
+# # In our case, the extra_starting_chest option adds the Bottom Left Extra Chest location.
+# if world.options.extra_starting_chest:
+#     # Once again, it is important to stress that even though the Bottom Left Extra Chest location doesn't always
+#     # exist, it must still always be present in the world's location_name_to_id.
+#     # Whether the location actually exists in the seed is purely determined by whether we create and add it here.
+#     bottom_left_extra_chest = get_location_names_with_ids(
+#         ["Bottom Left Extra Chest"])
+#     overworld.add_locations(bottom_left_extra_chest, TSBLocation)
 
 
 def create_events(world: TSBWorld) -> None:
@@ -187,7 +298,7 @@ def create_events(world: TSBWorld) -> None:
     # We will use this event to track whether the player can win the game.
     # The Victory event is a completely optional abstraction - This will be discussed more in set_rules().
     clocktower.add_event(
-        "Lucas Saved", "Victory", location_type=TSBLocation, item_type=items.TSBItem
+        "Saved Lucas", "Victory", location_type=TSBLocation, item_type=items.TSBItem
     )
 
     # If you create all your regions and locations line-by-line like this,

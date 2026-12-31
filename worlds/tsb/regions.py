@@ -121,27 +121,34 @@ def connect_regions(world: TSBWorld) -> None:
     entrance.connect(library_front, "Entrance to Library Front")
     garden.connect(garden_shack, "Garden to Garden Shack")
     entrance.connect(casino_staff, "Entrance to Casino Staff Area")
+    guest_room.connect(music_room, "Guest Room to Music Room")
+    guest_room.connect(theatre, "Guest Room to Theatre")
     casino_staff.connect(
         basement_mirror_hub, "Casino Staff Area to Basement Mirror Hub"
     )
-    guest_room.connect(music_room, "Guest Room to Music Room")
-    guest_room.connect(theatre, "Guest Room to Theatre")
-
     basement_mirror_hub.connect(
         casino_staff, "Basement Mirror Hub to Casino Staff Area"
     )
+
     basement_mirror_hub.connect(theatre, "Basement Mirror Hub to Theatre")
+    theatre.connect(basement_mirror_hub, "Theatre to Basement Mirror Hub")
     basement_mirror_hub.connect(
         basement_main, "Basement Mirror Hub to Basement Main"
+    )
+    basement_main.connect(
+        basement_mirror_hub, "Basement Main to Basement Mirror Hub"
     )
     basement_mirror_hub.connect(
         library_front, "Basement Mirror Hub to Library Front"
     )
+    library_front.connect(
+        basement_mirror_hub, "Library Front to Basement Mirror Hub"
+    )
     basement_mirror_hub.connect(
         guest_room, "Basement Mirror Hub to Guest Room"
     )
-    basement_main.connect(
-        basement_mirror_hub, "Basement Main to Basement Mirror Hub"
+    guest_room.connect(
+        basement_mirror_hub, "Guest Room to Basement Mirror Hub"
     )
     basement_main.connect(
         basement_secret_room, "Basement Main to Basement Secret Room"
@@ -150,12 +157,8 @@ def connect_regions(world: TSBWorld) -> None:
     entrance.connect(heaven_hell, "Entrance to Heaven & Hell")
     library_back.connect(heaven_hell, "Library Back to Heaven & Hell")
     library_front.connect(library_back, "Library Front to Library Back")
-    library_front.connect(
-        basement_mirror_hub, "Library Front to Basement Mirror Hub"
-    )
-    guest_room.connect(
-        basement_mirror_hub, "Guest Room to Basement Mirror Hub"
-    )
+
+    theatre.connect(bar_cellar, "Theatre to Bar Cellar")
 
     # Some Entrances may only exist if the player enables certain options.
     # In our case, the Hammer locks the top middle chest in its own room if the hammer option is enabled.

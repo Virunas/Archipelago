@@ -32,14 +32,12 @@ def set_all_entrance_rules(world: TSBWorld) -> None:
                    Has("Basement Clock Activation"))
     world.set_rule(world.get_entrance("Entrance to Bar Cellar"),
                    Has("Knowledge: Bar Shortcut"))
-    world.set_rule(world.get_entrance("Bar Cellar to Entrance"),
-                   Has("Knowledge: Bar Shortcut"))
     world.set_rule(world.get_entrance("Entrance to Library Front"),
                    Has("Power: Lockpick"))
     world.set_rule(world.get_entrance("Garden to Garden Shack"),
                    Has("Signet Ring"))
     world.set_rule(world.get_entrance("Entrance to Casino Staff Area"),
-                   Has("Power: Improved Hearing"))
+                   Has("Knowledge: Casino Security Code"))
     world.set_rule(world.get_entrance("Casino Staff Area to Basement Mirror Hub"),
                    Has("Power: Mirror Walk"))
     world.set_rule(world.get_entrance("Guest Room to Music Room"),
@@ -49,6 +47,10 @@ def set_all_entrance_rules(world: TSBWorld) -> None:
     world.set_rule(world.get_entrance("Guest Room to Basement Mirror Hub"),
                    HasAll("Power: Mirror Walk", "Empowered Ring Removed Fire"))
     world.set_rule(world.get_entrance("Basement Mirror Hub to Casino Staff Area"),
+                   Has("Power: Mirror Walk"))
+    world.set_rule(world.get_entrance("Basement Mirror Hub to Theatre"),
+                   Has("Power: Mirror Walk"))
+    world.set_rule(world.get_entrance("Basement Mirror Hub to Basement Main"),
                    Has("Power: Mirror Walk"))
     world.set_rule(world.get_entrance("Basement Mirror Hub to Theatre"),
                    Has("Power: Mirror Walk"))
@@ -69,6 +71,10 @@ def set_all_entrance_rules(world: TSBWorld) -> None:
             "Gold Flower",
     ),
     )
+    world.set_rule(world.get_entrance("Garden to Garden Shack"),
+                   HasAll("Casino Key", "Signet Ring"))
+    world.set_rule(world.get_entrance("Theatre to Bar Cellar"),
+                   Has("Power: Lockpick"))
 
 
 def set_all_location_rules(world: TSBWorld) -> None:
@@ -85,6 +91,19 @@ def set_all_location_rules(world: TSBWorld) -> None:
     # There is a wrong way to do this, and a right way to do this. Let's do the wrong way first.
     world.set_rule(world.get_location(
         "Empowered Signet Ring Used in Heaven & Hell"), Has("Empowered Signet Ring"))
+    world.set_rule(world.get_location("Saved Reginald Sixpence"),
+                   HasAll("Blank Cartridge"))
+    world.set_rule(world.get_location("Saved Clay & Trinity"),
+                   Has("Knowledge: CCTV Code"))
+    world.set_rule(world.get_location("Saved Willow Blue"), HasAll(
+        "Knowledge: Hungry Charm Feeding", "Hungry Charm"))
+    world.set_rule(world.get_location("Saved Tequila Belle"),
+                   HasAll("Vinyl Interaction", "Storage Closet Key"))
+    world.set_rule(world.get_location("Saved Redd & Greyson"),
+                   Has("Knowledge: Theatre Circuit Breaker"))
+    world.set_rule(world.get_location("Saved Aurum & Thanos"),
+                   Has("Statue Arm"))
+
     # right_room_enemy = world.get_location("Right Room Enemy Drop")
 
     # DON'T DO THIS!!!!
@@ -142,12 +161,5 @@ def set_all_location_rules(world: TSBWorld) -> None:
 
 
 def set_completion_condition(world: TSBWorld) -> None:
-    # Finally, we need to set a completion condition for our world, defining what the player needs to win the game.
-    # You can just set a completion condition directly like any other condition, referencing items the player receives:
-    world.multiworld.completion_condition[world.player] = lambda state: state.has_all(
-        ("Wire Cutters", "Shield"), world.player)
-
-    # In our case, we went for the Victory event design pattern (see create_events() in locations.py).
-    # So lets undo what we just did, and instead set the completion condition to:
     world.multiworld.completion_condition[world.player] = lambda state: state.has(
         "Victory", world.player)
