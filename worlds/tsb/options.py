@@ -163,4 +163,3 @@ class TSBOptions(PerGameCommonOptions):
     #     "shuffle_mirrors": True,
     #     "trap_chance": 5,
     # },
-}

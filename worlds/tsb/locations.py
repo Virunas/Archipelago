@@ -21,6 +21,7 @@ LOCATION_NAME_TO_ID = {
     "Bottom Right Room Right Chest": 6,
     # Location IDs don't need to be sequential, as long as they're unique and greater than 0.
     "Right Room Enemy Drop": 10,
+    "Flame Door Location": None
 }
 
 
@@ -48,7 +49,7 @@ def create_all_locations(world: TSBWorld) -> None:
 def create_regular_locations(world: TSBWorld) -> None:
     # Finally, we need to put the Locations ("checks") into their regions.
     # Once again, before we do anything, we can grab our regions we created by using world.get_region()
-    hub = world.get_region("Hub")
+    entrance = world.get_region("Entrance")
     guest_room = world.get_region("Guest Room")
     music_room = world.get_region("Music Room")
     theater_room = world.get_region("Theater")
@@ -56,11 +57,11 @@ def create_regular_locations(world: TSBWorld) -> None:
     # One way to create locations is by just creating them directly via their constructor.
     bottom_left_chest = TSBLocation(
         world.player, "Bottom Left Chest", world.location_name_to_id[
-            "Bottom Left Chest"], overworld
+            "Bottom Left Chest"], entrance
     )
 
     # You can then add them to the region.
-    overworld.locations.append(bottom_left_chest)
+    entrance.locations.append(bottom_left_chest)
 
     # A simpler way to do this is by using the region.add_locations helper.
     # For this, you need to have a dict of location names to their IDs (i.e. a subset of location_name_to_id)
@@ -110,13 +111,13 @@ def create_events(world: TSBWorld) -> None:
     # It is treated during generation like any other location, but then it is discarded.
     # This location cannot be "sent" and its item cannot be "received", but the item can be used in logic rules.
     # Since we are creating more locations and adding them to regions, we need to grab those regions again first.
-    top_left_room = world.get_region("Top Left Room")
     final_boss_room = world.get_region("Final Boss Room")
+    heaven_hell = world.get_region("Heaven & Hell")
 
     # One way to create an event is simply to use one of the normal methods of creating a location.
-    button_in_top_left_room = TSBLocation(
-        world.player, "Top Left Room Button", None, top_left_room)
-    top_left_room.locations.append(button_in_top_left_room)
+    empowered_ring_used = TSBLocation(
+        world.player, "Empowered Signet Ring Used in Heaven & Hell", None, heaven_hell)
+    heaven_hell.locations.append(empowered_ring_used)
 
     # We then need to put an event item onto the location.
     # An event item is an item whose code is "None" (same as the event location's address),
@@ -126,16 +127,17 @@ def create_events(world: TSBWorld) -> None:
     # it is common practice to create the item when creating the location.
     # Since locations also have to be finalized after world.create_regions(), which runs before world.create_items(),
     # we'll create both the event location and the event item in our locations.py code.
-    button_item = items.TSBItem(
-        "Top Left Room Button Pressed", ItemClassification.progression, None, world.player)
-    button_in_top_left_room.place_locked_item(button_item)
+    fire_removed_item = items.TSBItem(
+        "Empowered Ring Removed Fire", ItemClassification.progression, None, world.player)
+    empowered_ring_used.place_locked_item(fire_removed_item)
 
+    empowered_ring_used.access_rule
     # A way simpler way to do create an event location/item pair is by using the region.create_event helper.
     # Luckily, we have another event we want to create: The Victory event.
     # We will use this event to track whether the player can win the game.
     # The Victory event is a completely optional abstraction - This will be discussed more in set_rules().
     final_boss_room.add_event(
-        "Final Boss Defeated", "Victory", location_type=TSBLocation, item_type=items.TSBItem
+        "Lucas Saved", "Victory", location_type=TSBLocation, item_type=items.TSBItem
     )
 
     # If you create all your regions and locations line-by-line like this,

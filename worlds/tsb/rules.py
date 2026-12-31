@@ -3,6 +3,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from BaseClasses import CollectionState
+from rule_builder.rules import Has
 from worlds.generic.Rules import add_rule, set_rule
 
 if TYPE_CHECKING:
@@ -21,7 +22,6 @@ def set_all_rules(world: TSBWorld) -> None:
 
 
 def set_all_entrance_rules(world: TSBWorld) -> None:
-    # First, we need to actually grab our entrances. Luckily, there is a helper method for this.
     overworld_to_bottom_right_room = world.get_entrance(
         "Overworld to Bottom Right Room")
     overworld_to_top_left_room = world.get_entrance(
@@ -77,13 +77,13 @@ def set_all_location_rules(world: TSBWorld) -> None:
     right_room_enemy = world.get_location("Right Room Enemy Drop")
 
     # DON'T DO THIS!!!!
-    set_rule(
-        right_room_enemy,
-        lambda state: (
-            state.has("Sword", world.player)
-            and (not world.options.hard_mode or state.has_any(("Shield", "Health Upgrade"), world.player))
-        ),
-    )
+    # set_rule(
+    #     right_room_enemy,
+    #     lambda state: (
+    #         state.has("Sword", world.player)
+    #         and (not world.options.hard_mode or state.has_any(("Shield", "Health Upgrade"), world.player))
+    #     ),
+    # )
     # DON'T DO THIS!!!!
 
     # Now, what's actually wrong with this? It works perfectly fine, right?

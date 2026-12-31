@@ -24,16 +24,29 @@ def create_and_connect_regions(world: TSBWorld) -> None:
 
 def create_all_regions(world: TSBWorld) -> None:
     # Creating a region is as simple as calling the constructor of the Region class.
-    overworld = Region("Overworld", world.player, world.multiworld)
-    top_left_room = Region("Top Left Room", world.player, world.multiworld)
-    bottom_right_room = Region(
-        "Bottom Right Room", world.player, world.multiworld)
-    right_room = Region("Right Room", world.player, world.multiworld)
-    final_boss_room = Region("Final Boss Room", world.player, world.multiworld)
+    entrance = Region("Entrance", world.player, world.multiworld)
+    garden = Region("Garden", world.player, world.multiworld)
+    garden_shack = Region("Garden Shack", world.player, world.multiworld)
+    casino_staff = Region("Casino Staff Area", world.player, world.multiworld)
+    guest_room = Region("Guest Room", world.player, world.multiworld)
+    music_room = Region("Music Room", world.player, world.multiworld)
+    theatre = Region("Theatre", world.player, world.multiworld)
+    bar_cellar = Region("Bar Cellar", world.player, world.multiworld)
+    bar_vip = Region("Bar VIP", world.player, world.multiworld)
+    library_front = Region("Library Front", world.player, world.multiworld)
+    library_back = Region("Library Back", world.player, world.multiworld)
+    heaven_hell = Region("Heaven & Hell", world.player, world.multiworld)
+    basement_main = Region("Basement Main", world.player, world.multiworld)
+    basement_secret_room = Region(
+        "Basement Secret Room", world.player, world.multiworld)
+    basement_mirror_hub = Region(
+        "Basement Mirror Hub", world.player, world.multiworld)
+    chapel = Region("Chapel", world.player, world.multiworld)
+    clocktower = Region("Clock Tower", world.player, world.multiworld)
 
     # Let's put all these regions in a list.
-    regions = [overworld, top_left_room,
-               bottom_right_room, right_room, final_boss_room]
+    regions = [entrance, garden, garden_shack, casino_staff, guest_room, music_room, theatre, bar_cellar,
+               bar_vip, library_front, library_back, heaven_hell, basement_main, basement_secret_room, basement_mirror_hub, chapel, clocktower]
 
     # Some regions may only exist if the player enables certain options.
     # In our case, the Hammer locks the top middle chest in its own room if the hammer option is enabled.
@@ -50,30 +63,54 @@ def connect_regions(world: TSBWorld) -> None:
     # But wait, we no longer have access to the region variables we created in create_all_regions()!
     # Luckily, once you've submitted your regions to multiworld.regions,
     # you can get them at any time using world.get_region(...).
-    overworld = world.get_region("Overworld")
-    top_left_room = world.get_region("Top Left Room")
-    bottom_right_room = world.get_region("Bottom Right Room")
-    right_room = world.get_region("Right Room")
-    final_boss_room = world.get_region("Final Boss Room")
+    entrance = world.get_region("Entrance")
+    garden = world.get_region("Garden")
+    garden_shack = world.get_region("Garden Shack")
+    casino_staff = world.get_region("Casino Staff Area")
+    guest_room = world.get_region("Guest Room")
+    music_room = world.get_region("Music Room")
+    theatre = world.get_region("Theatre")
+    bar_cellar = world.get_region("Bar Cellar")
+    bar_vip = world.get_region("Bar VIP")
+    library_front = world.get_region("Library Front")
+    library_back = world.get_region("Library Back")
+    heaven_hell = world.get_region("Heaven & Hell")
+    basement_main = world.get_region("Basement Main")
+    basement_secret_room = world.get_region("Basement Secret Room")
+    basement_mirror_hub = world.get_region("Basement Mirror Hub")
+    chapel = world.get_region("Chapel")
+    clocktower = world.get_region("Clock Tower")
 
     # Okay, now we can get connecting. For this, we need to create Entrances.
     # Entrances are inherently one-way, but crucially, AP assumes you can always return to the origin region.
     # One way to create an Entrance is by calling the Entrance constructor.
-    overworld_to_bottom_right_room = Entrance(
-        world.player, "Overworld to Bottom Right Room", parent=overworld)
-    overworld.exits.append(overworld_to_bottom_right_room)
+    # entrance_to_garden = Entrance(
+    #     world.player, "Entrance to Garden", parent=entrance)
+    # entrance.exits.append(entrance_to_garden)
 
-    # You can then connect the Entrance to the target region.
-    overworld_to_bottom_right_room.connect(bottom_right_room)
+    # # You can then connect the Entrance to the target region.
+    # entrance_to_garden.connect(garden)
 
     # An even easier way is to use the region.connect helper.
-    overworld.connect(right_room, "Overworld to Right Room")
-    right_room.connect(final_boss_room, "Right Room to Final Boss Room")
 
-    # The region.connect helper even allows adding a rule immediately.
-    # We'll talk more about rule creation in the set_all_rules() function in rules.py.
-    overworld.connect(top_left_room, "Overworld to Top Left Room",
-                      lambda state: state.has("Key", world.player))
+    # Access rules for these named connections are set in rules.py via world.get_entrance().
+    entrance.connect(garden, "Entrance to Garden")
+    entrance.connect(guest_room, "Entrance to Guest Room")
+    entrance.connect(theatre, "Entrance to Theatre")
+    entrance.connect(basement_main, "Entrance to Basement Main")
+    entrance.connect(bar_cellar, "Entrance to Bar Cellar")
+    bar_cellar.connect(entrance, "Bar Cellar to Entrance")
+    entrance.connect(library_front, "Entrance to Library Front")
+    garden.connect(garden_shack, "Garden to Garden Shack")
+    entrance.connect(casino_staff, "Entrance to Casino Staff Area")
+    casino_staff.connect(basement_mirror_hub, "Casino Staff Area to Basement Mirror Hub")
+    guest_room.connect(music_room, "Guest Room to Music Room")
+    guest_room.connect(theatre, "Guest Room to Theatre")
+    # guest_room.connect(entrance, "Guest Room to Entrance", lambda state: state.has("Power: Improved Hearing", world.player))
+    # needs testing, but should be required to have improved hearing to go back to entrance from guest room
+
+    basement_mirror_hub.connect(casino_staff, "Basement Mirror Hub to Casino Staff Area")
+    basement_mirror_hub.connect(theatre, "Basement Mirror Hub to Theatre")
 
     # Some Entrances may only exist if the player enables certain options.
     # In our case, the Hammer locks the top middle chest in its own room if the hammer option is enabled.
