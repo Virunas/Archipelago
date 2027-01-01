@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from BaseClasses import CollectionState
-from rule_builder.rules import Has, HasAll
+from rule_builder.rules import Has, HasAll, CanReachRegion, HasAny
 from worlds.generic.Rules import add_rule, set_rule
 
 if TYPE_CHECKING:
@@ -23,7 +23,7 @@ def set_all_rules(world: TSBWorld) -> None:
 
 def set_all_entrance_rules(world: TSBWorld) -> None:
     world.set_rule(world.get_entrance("Entrance to Garden"),
-                   Has("Power: Siren Smash"))
+                   Has("Power: Shattering Voice"))
     world.set_rule(world.get_entrance("Entrance to Guest Room"),
                    Has("Power: Improved Hearing"))
     world.set_rule(world.get_entrance("Entrance to Theatre"),
@@ -34,47 +34,66 @@ def set_all_entrance_rules(world: TSBWorld) -> None:
                    Has("Knowledge: Bar Shortcut"))
     world.set_rule(world.get_entrance("Entrance to Library Front"),
                    Has("Power: Lockpick"))
-    world.set_rule(world.get_entrance("Garden to Garden Shack"),
-                   Has("Signet Ring"))
+    world.set_rule(world.get_entrance("Entrance to Bar VIP"),
+                   Has("Knowledge: Bar Secret Password"))
     world.set_rule(world.get_entrance("Entrance to Casino Staff Area"),
                    Has("Knowledge: Casino Security Code"))
     world.set_rule(world.get_entrance("Casino Staff Area to Basement Mirror Hub"),
                    Has("Power: Mirror Walk"))
+    world.set_rule(world.get_entrance("Guest Room to Guest Secret Room"),
+                   HasAll("Knowledge: Willow's Lair Secret Door", "Knowledge: Hungry Charm Feeding", "Hungry Charm"))
     world.set_rule(world.get_entrance("Guest Room to Music Room"),
                    Has("Power: Ghost Vision"))
     world.set_rule(world.get_entrance("Guest Room to Theatre"),
                    Has("Empowered Ring Removed Fire"))
-    world.set_rule(world.get_entrance("Guest Room to Basement Mirror Hub"),
-                   HasAll("Power: Mirror Walk", "Empowered Ring Removed Fire"))
+    world.set_rule(world.get_entrance("Theatre to Guest Room"),
+                   Has("Empowered Ring Removed Fire"))
+    world.set_rule(world.get_entrance("Heaven & Hell to Guest Room"),
+                   Has("Empowered Ring Removed Fire"))
+    world.set_rule(world.get_entrance("Guest Room to Library Front"),
+                   Has("Empowered Ring Removed Fire"))
+    world.set_rule(world.get_entrance("Library Front to Guest Room"),
+                   Has("Empowered Ring Removed Fire"))
     world.set_rule(world.get_entrance("Basement Mirror Hub to Casino Staff Area"),
+                   Has("Power: Mirror Walk"))
+    world.set_rule(world.get_entrance("Theatre to Basement Mirror Hub"),
                    Has("Power: Mirror Walk"))
     world.set_rule(world.get_entrance("Basement Mirror Hub to Theatre"),
                    Has("Power: Mirror Walk"))
     world.set_rule(world.get_entrance("Basement Mirror Hub to Basement Main"),
                    Has("Power: Mirror Walk"))
-    world.set_rule(world.get_entrance("Basement Mirror Hub to Theatre"),
+    world.set_rule(world.get_entrance("Basement Main to Basement Mirror Hub"),
                    Has("Power: Mirror Walk"))
+    world.set_rule(world.get_entrance("Basement Mirror Hub to Guest Room"),
+                   HasAll("Power: Mirror Walk", "Empowered Ring Removed Fire"))
+    world.set_rule(world.get_entrance("Basement Mirror Hub to Heaven & Hell"),
+                   Has("Power: Mirror Walk"))
+    world.set_rule(world.get_entrance("Heaven & Hell to Basement Mirror Hub"),
+                   Has("Power: Mirror Walk"))
+    world.set_rule(world.get_entrance("Heaven & Hell to Chapel"),
+                   Has("Empowered Ring Removed Fire"))
+    world.set_rule(world.get_entrance("Library Front to Library Back"),
+                   HasAny("Knowledge: Library Atrium Secret Door", "Knowledge: Library Shortcut"))
+    world.set_rule(world.get_entrance("Bar Cellar to Basement Main"),
+                   Has("Knowledge: Basement Shortcut"))
+    world.set_rule(world.get_entrance("Basement Main to Bar Cellar"),
+                   Has("Knowledge: Basement Shortcut"))
     world.set_rule(world.get_entrance(
         "Basement Main to Basement Secret Room"),
         HasAll(
             "Statue Arm",
             "Empty Goblet",
-            "Red Flower",
-            "Orange Flower",
-            "Green Flower",
-            "Bright Green Flower",
-            "Dark Blue Flower",
-            "Blue Flower",
-            "Purple Flower",
-            "Light Purple Flower",
-            "Light Grey Flower",
-            "Gold Flower",
+            "Flowers"
     ),
     )
     world.set_rule(world.get_entrance("Garden to Garden Shack"),
                    HasAll("Casino Key", "Signet Ring"))
     world.set_rule(world.get_entrance("Theatre to Bar Cellar"),
                    Has("Power: Lockpick"))
+    world.set_rule(world.get_entrance("Basement Mirror Hub to Library Front"),
+                   Has("Power: Mirror Walk"))
+    world.set_rule(world.get_entrance("Chapel to Clock Tower"),
+                   Has("Power: Shattering Voice"))
 
 
 def set_all_location_rules(world: TSBWorld) -> None:
@@ -90,19 +109,33 @@ def set_all_location_rules(world: TSBWorld) -> None:
     # Sometimes, you may want to have different rules depending on the player's chosen options.
     # There is a wrong way to do this, and a right way to do this. Let's do the wrong way first.
     world.set_rule(world.get_location(
-        "Empowered Signet Ring Used in Heaven & Hell"), Has("Empowered Signet Ring"))
-    world.set_rule(world.get_location("Saved Reginald Sixpence"),
-                   HasAll("Blank Cartridge"))
+        "Saved Reginald Sixpence"), Has("Blank Cartridge"))
+    world.set_rule(world.get_location(
+        "Learned Bar Secret Password"), HasAll("Power: Ghost Vision", "Lighter", "Vinyl Interaction"))
     world.set_rule(world.get_location("Saved Clay & Trinity"),
                    Has("Knowledge: CCTV Code"))
-    world.set_rule(world.get_location("Saved Willow Blue"), HasAll(
-        "Knowledge: Hungry Charm Feeding", "Hungry Charm"))
     world.set_rule(world.get_location("Saved Tequila Belle"),
                    HasAll("Vinyl Interaction", "Storage Closet Key"))
     world.set_rule(world.get_location("Saved Redd & Greyson"),
                    Has("Knowledge: Theatre Circuit Breaker"))
     world.set_rule(world.get_location("Saved Aurum & Thanos"),
-                   Has("Statue Arm"))
+                   Has("Statue Arm") & CanReachRegion("Bar VIP"))
+    world.set_rule(world.get_location("Found Empowered Signet Ring"),
+                   Has("Signet Ring"))
+    world.set_rule(world.get_location("Found Statue Arm"),
+                   (Has("Statue Arm Location") & CanReachRegion("Heaven & Hell")) | CanReachRegion("Basement Main"))
+    world.set_rule(world.get_location("Learned Hungry Charm Feeding"),
+                   Has("Bone Key"))
+    world.set_rule(world.get_location("Found Bone Key"),
+                   Has("Pocket Watch Repair"))
+    world.set_rule(world.get_location("Learned Theatre Circuit Breaker"),
+                   HasAll("Power: Ghost Vision", "Lighter"))
+    # Events
+    world.set_rule(world.get_location(
+        "Empowered Signet Ring Used in Heaven & Hell"), Has(
+        "Empowered Signet Ring") & CanReachRegion("Heaven & Hell"))
+    world.set_rule(world.get_location("Saved Lucas"), Has(
+        "Wire Cutters") & CanReachRegion("Clock Tower"))
 
     # right_room_enemy = world.get_location("Right Room Enemy Drop")
 

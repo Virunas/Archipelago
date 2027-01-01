@@ -86,20 +86,18 @@ def create_regular_locations(world: TSBWorld) -> None:
     # Finally, we need to put the Locations ("checks") into their regions.
     # Once again, before we do anything, we can grab our regions we created by using world.get_region()
     entrance = world.get_region("Entrance")
-    garden = world.get_region("Garden")
     garden_shack = world.get_region("Garden Shack")
     casino_staff = world.get_region("Casino Staff Area")
     guest_room = world.get_region("Guest Room")
+    guest_secret = world.get_region("Guest Secret Room")
     music_room = world.get_region("Music Room")
     theatre = world.get_region("Theatre")
     bar_cellar = world.get_region("Bar Cellar")
-    bar_vip = world.get_region("Bar VIP")
     library_front = world.get_region("Library Front")
     library_back = world.get_region("Library Back")
     heaven_hell = world.get_region("Heaven & Hell")
     basement_main = world.get_region("Basement Main")
     basement_secret_room = world.get_region("Basement Secret Room")
-    basement_mirror_hub = world.get_region("Basement Mirror Hub")
     chapel = world.get_region("Chapel")
     clocktower = world.get_region("Clock Tower")
 
@@ -120,17 +118,20 @@ def create_regular_locations(world: TSBWorld) -> None:
         ["Found Casino Key",
          "Learned CCTV Code",
          "Learned Bar Secret Password",
+         "Saved Clay & Trinity",
+         "Found Statue Arm",  # Add rule to find it in basement main
+
          ]
     )
     entrance.add_locations(
         entrance_locations, TSBLocation)
-    garden_locations = get_location_names_with_ids(
+    garden_shack_locations = get_location_names_with_ids(
         ["Eleanor Spoken To",
          "Found Empowered Signet Ring",
          ]
     )
-    garden.add_locations(
-        garden_locations, TSBLocation)
+    garden_shack.add_locations(
+        garden_shack_locations, TSBLocation)
 
     guest_room.add_locations(
         get_location_names_with_ids([
@@ -139,11 +140,15 @@ def create_regular_locations(world: TSBWorld) -> None:
             "Learned Hungry Charm Feeding",
             "Found Bone Key",
             "Found Willow's Lair Secret Door",
+        ]),
+        TSBLocation,
+    )
+    guest_secret.add_locations(
+        get_location_names_with_ids([
             "Saved Willow Blue",
         ]),
         TSBLocation,
     )
-
     music_room.add_locations(
         get_location_names_with_ids([
             "Found Storage Closet Key",
@@ -178,17 +183,20 @@ def create_regular_locations(world: TSBWorld) -> None:
 
     library_front.add_locations(
         get_location_names_with_ids([
-            "Found Library Key",
             "Found Library Atrium Secret Door",
-            "Found Library Shortcut",
         ]),
         TSBLocation,
     )
+    library_back.add_locations(
+        get_location_names_with_ids([
+            "Found Library Key",
+            "Found Library Shortcut",
+
+        ]), TSBLocation,)
 
     heaven_hell.add_locations(
         get_location_names_with_ids([
             "Found Heaven and Hell Key",
-            "Found Statue Arm",  # Add rule to find it in basement main
             "Found Statue Arm Location",
             "Saved Aurum & Thanos",
         ]),

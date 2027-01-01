@@ -29,6 +29,7 @@ def create_all_regions(world: TSBWorld) -> None:
     garden_shack = Region("Garden Shack", world.player, world.multiworld)
     casino_staff = Region("Casino Staff Area", world.player, world.multiworld)
     guest_room = Region("Guest Room", world.player, world.multiworld)
+    guest_secret = Region("Guest Secret Room", world.player, world.multiworld)
     music_room = Region("Music Room", world.player, world.multiworld)
     theatre = Region("Theatre", world.player, world.multiworld)
     bar_cellar = Region("Bar Cellar", world.player, world.multiworld)
@@ -53,6 +54,7 @@ def create_all_regions(world: TSBWorld) -> None:
         garden_shack,
         casino_staff,
         guest_room,
+        guest_secret,
         music_room,
         theatre,
         bar_cellar,
@@ -87,6 +89,7 @@ def connect_regions(world: TSBWorld) -> None:
     garden_shack = world.get_region("Garden Shack")
     casino_staff = world.get_region("Casino Staff Area")
     guest_room = world.get_region("Guest Room")
+    guest_secret = world.get_region("Guest Secret Room")
     music_room = world.get_region("Music Room")
     theatre = world.get_region("Theatre")
     bar_cellar = world.get_region("Bar Cellar")
@@ -121,11 +124,16 @@ def connect_regions(world: TSBWorld) -> None:
     entrance.connect(library_front, "Entrance to Library Front")
     garden.connect(garden_shack, "Garden to Garden Shack")
     entrance.connect(casino_staff, "Entrance to Casino Staff Area")
+    entrance.connect(bar_vip, "Entrance to Bar VIP")
+
+    guest_room.connect(guest_secret, "Guest Room to Guest Secret Room")
     guest_room.connect(music_room, "Guest Room to Music Room")
     guest_room.connect(theatre, "Guest Room to Theatre")
+    theatre.connect(guest_room, "Theatre to Guest Room")
     casino_staff.connect(
         basement_mirror_hub, "Casino Staff Area to Basement Mirror Hub"
     )
+
     basement_mirror_hub.connect(
         casino_staff, "Basement Mirror Hub to Casino Staff Area"
     )
@@ -150,13 +158,23 @@ def connect_regions(world: TSBWorld) -> None:
     guest_room.connect(
         basement_mirror_hub, "Guest Room to Basement Mirror Hub"
     )
+    basement_mirror_hub.connect(
+        heaven_hell, "Basement Mirror Hub to Heaven & Hell")
+    heaven_hell.connect(basement_mirror_hub,
+                        "Heaven & Hell to Basement Mirror Hub")
     basement_main.connect(
         basement_secret_room, "Basement Main to Basement Secret Room"
     )
+    bar_cellar.connect(basement_main, "Bar Cellar to Basement Main")
+    basement_main.connect(bar_cellar, "Basement Main to Bar Cellar")
+    guest_room.connect(library_front, "Guest Room to Library Front")
+    library_front.connect(guest_room, "Library Front to Guest Room")
     chapel.connect(clocktower, "Chapel to Clock Tower")
-    entrance.connect(heaven_hell, "Entrance to Heaven & Hell")
     library_back.connect(heaven_hell, "Library Back to Heaven & Hell")
     library_front.connect(library_back, "Library Front to Library Back")
+    heaven_hell.connect(guest_room, "Heaven & Hell to Guest Room")
+    heaven_hell.connect(chapel, "Heaven & Hell to Chapel")
+    heaven_hell.connect(library_back, "Heaven & Hell to Library Back")
 
     theatre.connect(bar_cellar, "Theatre to Bar Cellar")
 

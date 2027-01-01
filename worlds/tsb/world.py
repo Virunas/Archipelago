@@ -52,7 +52,7 @@ class TSBWorld(World):
 
     # There is always one region that the generator starts from & assumes you can always go back to.
     # This defaults to "Menu", but you can change it by overriding origin_region_name.
-    origin_region_name = "Overworld"
+    origin_region_name = "Entrance"
 
     # Our world class must have certain functions ("steps") that get called during generation.
     # The main ones are: create_regions, set_rules, create_items.
@@ -86,5 +86,5 @@ class TSBWorld(World):
     def fill_slot_data(self) -> Mapping[str, Any]:
         # If you need access to the player's chosen options on the client side, there is a helper for that.
         return self.options.as_dict(
-            "bonus_ending", "hard_mode", "cards_required", "shuffle_movement", "shuffle_knowledge", "shuffle_mirrors"
+            # "bonus_ending", "hard_mode", "cards_required", "shuffle_movement", "shuffle_knowledge", "shuffle_mirrors"
         )
