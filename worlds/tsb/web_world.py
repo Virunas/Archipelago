@@ -1,7 +1,7 @@
 from BaseClasses import Tutorial
 from worlds.AutoWorld import WebWorld
 
-from .options import option_groups, option_presets
+# from .options import option_groups, option_presets
 
 
 # For our game to display correctly on the website, we need to define a WebWorld subclass.
@@ -28,22 +28,10 @@ class TSBWebWorld(WebWorld):
         "setup/en",
         ["Virunas"],
     )
-    # Let's have our setup guide in German as well.
-    # Do not translate the title and description!
-    # WebHost needs them to be the same to identify that it is the same tutorial.
-    # This lets it display the tutorials more compactly.
-    setup_de = Tutorial(
-        "Multiworld Setup Guide",
-        "A guide to setting up APQuest for MultiWorld.",
-        "German",
-        "setup_de.md",
-        "setup/de",
-        ["NewSoupVi"],
-    )
 
     # We add these tutorials to our WebWorld by overriding the "tutorials" field.
-    tutorials = [setup_en, setup_de]
+    tutorials = [setup_en]
 
     # If we have option groups and/or option presets, we need to specify these here as well.
-    option_groups = option_groups
-    options_presets = option_presets
+    # option_groups = option_groups
+    # options_presets = option_presets
